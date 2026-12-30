@@ -115,6 +115,16 @@
 
               <div style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)">
                 <div style="width:36px;height:36px;border-radius:10px;background:rgba(85,169,154,.12);border:1px solid rgba(85,169,154,.25);display:grid;place-items:center;flex-shrink:0">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4l6 5 6-5" stroke="#55A99A" stroke-width="1.5" stroke-linecap="round"/><rect x="1" y="3" width="14" height="10" rx="2" stroke="#55A99A" stroke-width="1.5"/></svg>
+                </div>
+                <div style="min-width:0">
+                  <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Email</div>
+                  <div style="font-size:.95rem;font-weight:600;color:var(--text);overflow-wrap:anywhere" class="kc-mail">Use the form on this page</div>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)">
+                <div style="width:36px;height:36px;border-radius:10px;background:rgba(85,169,154,.12);border:1px solid rgba(85,169,154,.25);display:grid;place-items:center;flex-shrink:0">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4l6 5 6-5" stroke="#55A99A" stroke-width="1.5" stroke-linecap="round"/><rect x="1" y="3" width="14" height="10" rx="2" stroke="#55A99A" stroke-width="1.5"/></svg>
                 </div>
                 <div>
@@ -184,6 +194,7 @@
                   <option value="Execution Support">Execution Support — live event help</option>
                   <option value="Retainer">Retainer &amp; Ongoing Advisory</option>
                   <option value="Group Training">Group Training &amp; Workshops</option>
+                  <option value="Online Course">Online Course — Turnaround Scheduling Basics</option>
                   <option value="One-on-One Consulting">One-on-One Consulting</option>
                   <option value="Turnaround Scheduling">Turnaround Scheduling</option>
                   <option value="Project Controls">Project Controls</option>
@@ -230,17 +241,33 @@
           <span>Build it right &#x2192; Run it right</span>
         </div>
       </div>
-      <div class="small" style="text-align:center">&#169; 2026 Keltech Controls, LLC. All rights reserved.</div>
+      <div class="small" style="text-align:center">&#169; 2026 Keltech Controls. All rights reserved.</div>
       <div class="small" style="text-align:right">
         <a href="index.html" style="color:var(--muted)">Home</a> &#x2022;
         <a href="schedule-doctor.html" style="color:var(--muted)">Schedule Doctor</a> &#x2022;
         <a href="execution-support.html" style="color:var(--muted)">Execution Support</a> &#x2022;
-        <a href="consulting.html" style="color:var(--muted)">Consulting</a>
+        <a href="consulting.html" style="color:var(--muted)">Consulting</a> &#x2022;
+        <a href="online-course.html#refunds" style="color:var(--muted)">Refund Policy</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // Address is assembled here so spam bots can't read it from the page source
+    const kcMail = ['jason.kelley', ['keltechcontrols', 'com'].join('.')].join(String.fromCharCode(64));
+    document.querySelectorAll('.kc-mail').forEach(function (el) {
+      const a = document.createElement('a');
+      a.href = 'mail' + 'to:' + kcMail;
+      a.textContent = kcMail;
+      a.style.color = 'var(--teal)';
+      el.replaceChildren(a);
+    });
+
+    // Lets other pages open this form with the course already picked
+    if (new URLSearchParams(location.search).get('about') === 'course') {
+      document.getElementById('service').value = 'Online Course';
+    }
+
     const form = document.getElementById('contact-form');
     const btn = document.getElementById('submit-btn');
     const success = document.getElementById('success-msg');
@@ -263,12 +290,12 @@
         } else {
           btn.disabled = false;
           btn.textContent = 'Send Message';
-          alert('Something went wrong. Please try again or email jason.kelley@keltechcontrols.com directly.');
+          alert('Something went wrong. Please try again or email ' + kcMail + ' directly.');
         }
       } catch {
         btn.disabled = false;
         btn.textContent = 'Send Message';
-        alert('Something went wrong. Please try again or email jason.kelley@keltechcontrols.com directly.');
+        alert('Something went wrong. Please try again or email ' + kcMail + ' directly.');
       }
     });
   </script>
